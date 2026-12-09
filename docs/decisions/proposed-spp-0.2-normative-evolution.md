@@ -1,9 +1,9 @@
 # Proposed decision — SPP 0.2 normative evolution
 
-**Date:** 2026-12-09  
-**Status:** proposed  
-**Affected protocol/version:** Possible successor to normative SPP 0.1; candidate SPP 0.2  
-**Decision authority:** Pending; no Board approval is recorded by this proposal  
+**Date:** 2026-12-09
+**Status:** proposed
+**Affected protocol/version:** Possible successor to normative SPP 0.1; candidate SPP 0.2
+**Decision authority:** Pending; no Board approval is recorded by this proposal
 **Outcome:** No adoption decision made
 
 ## Proposal
@@ -46,3 +46,4 @@ The SPP Technical Change Process requires explicit Foundation-governance approva
 ## Outcome
 
 **No decision on adoption.** This record remains proposed and must not be read as Foundation approval or SPP 0.2 adoption.
+

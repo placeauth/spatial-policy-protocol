@@ -1,9 +1,9 @@
 # Spatial Policy Protocol 0.2 — Normative Working Draft
 
-**Status:** Candidate text for public review; not adopted  
-**Protocol version:** Proposed SPP 0.2  
-**Baseline:** SPP 0.1 remains the current normative specification  
-**Decision authority:** Pending explicit Foundation Board approval under the applicable governance process  
+**Status:** Candidate text for public review; not adopted
+**Protocol version:** Proposed SPP 0.2
+**Baseline:** SPP 0.1 remains the current normative specification
+**Decision authority:** Pending explicit Foundation Board approval under the applicable governance process
 **Review state:** Review cycle initiated by proposal; no independent reviewer commitment or approval is implied
 
 This document is a separate candidate working draft. It does not amend, replace, or reinterpret [SPP 0.1](../../spec/SPP-0.1.md), its normative schemas, evaluator, fixtures, or published releases. Bracketed questions and all clauses below require review. No implementation is required to claim SPP 0.1 conformance based on this draft.
@@ -113,3 +113,4 @@ This proposal is **not adopted**. Public comments, maintainer review, implementa
 - [SPP Technical Change Process](../governance/spp-change-process.md)
 - [Technical peer-review entry point](../review/README.md)
 - [Security reporting guidance](../../SECURITY.md)
+
