@@ -113,4 +113,3 @@ This proposal is **not adopted**. Public comments, maintainer review, implementa
 - [SPP Technical Change Process](../governance/spp-change-process.md)
 - [Technical peer-review entry point](../review/README.md)
 - [Security reporting guidance](../../SECURITY.md)
-

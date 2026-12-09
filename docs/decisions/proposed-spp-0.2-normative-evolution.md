@@ -46,4 +46,3 @@ The SPP Technical Change Process requires explicit Foundation-governance approva
 ## Outcome
 
 **No decision on adoption.** This record remains proposed and must not be read as Foundation approval or SPP 0.2 adoption.
-
