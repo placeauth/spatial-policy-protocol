@@ -31,6 +31,7 @@ This index collects the public specifications, implementation notes, examples, a
 
 ## Project guidance
 
+- [RFC submission and review](rfcs/README.md) and [draft template](rfcs/TEMPLATE.md)
 - [Roadmap](../ROADMAP.md)
 - [Current main changes](../CHANGELOG.md)
 - [SPP v0.3.0 Experimental Preview release notes](releases/SPP-0.3.0-experimental-preview.md)

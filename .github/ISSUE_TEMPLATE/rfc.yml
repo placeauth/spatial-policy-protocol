@@ -1,0 +1,116 @@
+name: SPP Request for Comments (RFC)
+description: Propose a technical change for public review.
+title: '[RFC] '
+labels:
+- rfc
+- rfc:proposed
+body:
+- type: markdown
+  attributes:
+    value: Read the [RFC guide](https://github.com/placeauth/spatial-policy-protocol/blob/main/docs/rfcs/README.md).
+      Report vulnerabilities privately under the [security policy](https://github.com/placeauth/spatial-policy-protocol/blob/main/SECURITY.md).
+- type: textarea
+  id: authors
+  attributes:
+    label: Authors
+    description: List names or handles as each contributor wishes to be credited.
+  validations:
+    required: true
+- type: textarea
+  id: classification
+  attributes:
+    label: Change classification
+    description: Choose the applicable Technical Change Process classes and explain
+      your choice. Editorial / documentation, Implementation-only, Experimental /
+      research, Interoperability profile or adapter, Normative SPP protocol change,
+      Security-sensitive change.
+  validations:
+    required: true
+- type: textarea
+  id: surface
+  attributes:
+    label: Affected specification or implementation
+    description: Identify versions, sections, components or interfaces.
+  validations:
+    required: true
+- type: textarea
+  id: summary
+  attributes:
+    label: Summary
+    description: What change should reviewers consider?
+  validations:
+    required: true
+- type: textarea
+  id: motivation
+  attributes:
+    label: Motivation
+    description: Who encounters the problem and how can they demonstrate it?
+  validations:
+    required: true
+- type: textarea
+  id: design
+  attributes:
+    label: Proposed design
+    description: Describe current and proposed behavior, including failure cases.
+  validations:
+    required: true
+- type: textarea
+  id: scope
+  attributes:
+    label: Scope and non-goals
+    description: Define the boundaries and what remains unchanged.
+  validations:
+    required: true
+- type: textarea
+  id: security
+  attributes:
+    label: Security and trust considerations
+    description: Identify trust assumptions, risks and mitigations. Keep vulnerability
+      details private.
+  validations:
+    required: true
+- type: textarea
+  id: compatibility
+  attributes:
+    label: Compatibility and interoperability
+    description: Explain effects on existing consumers, mappings, migration and versioning.
+  validations:
+    required: true
+- type: textarea
+  id: validation
+  attributes:
+    label: Experimental validation and negative controls
+    description: Give revisions, fixtures, environment, commands, expected and actual
+      results, negative controls and limits. Mark planned work clearly.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternatives considered
+    description: Compare trade-offs, including leaving behavior unchanged.
+  validations:
+    required: true
+- type: textarea
+  id: questions
+  attributes:
+    label: Open questions
+    description: What needs independent review or further evidence?
+  validations:
+    required: false
+- type: textarea
+  id: references
+  attributes:
+    label: References
+    description: Link relevant specifications, issues and supporting work.
+  validations:
+    required: false
+- type: checkboxes
+  id: acknowledgment
+  attributes:
+    label: Non-normative submission acknowledgment
+    options:
+    - label: I understand this submission is non-normative. Experimental acceptance
+        or validation does not change SPP 0.1. Normative adoption requires the Technical
+        Change Process and explicit Foundation governance approval.
+      required: true

@@ -4,6 +4,9 @@ SPP is an experimental PlaceAuth project. Small, reviewable changes are
 welcome, especially clarifications to the protocol, interoperable examples,
 and tests that demonstrate real decision or enforcement behavior.
 
+For a technical proposal, follow the [RFC submission and review guide](docs/rfcs/README.md).
+Report suspected vulnerabilities privately under the [security policy](SECURITY.md).
+
 ## Development
 
 Create a Python 3.11+ virtual environment, install requirements-dev.txt, and
