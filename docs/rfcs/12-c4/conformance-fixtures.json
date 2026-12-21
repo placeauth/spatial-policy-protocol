@@ -1,0 +1,782 @@
+{
+  "fixture_id": "SPP-02-004/C4-01",
+  "status": "proposed",
+  "protocol_main": "b0908af62d842ae7155356553e371573c1e89197",
+  "candidate": "ac898cbbcbe02e0a84bd42207f34e307a36e3c4f",
+  "contract": {
+    "case_isolation": "Each case starts from the same initial cached decision and empty signal history. Process signals in array order before the authorization attempt. Policy v2 Permit and Deny are alternative case-local worlds, never two simultaneously active bundles.",
+    "trust_model": "An indication establishes an applicable version only if trust is trusted, applicable is yes, policy_version is a known positive integer, and policy_id and authority equal the initial scope binding. The fixture deployment vouches for the accepted indication as the current active version. Other indications provide no such fact. A matching version confirms the existing binding. For ambiguous applicability, the fixture still has its independently established prior applicability baseline and no independent fail-closed condition.",
+    "clock": "Use fixed UTC instants. Events follow array order, including ties; all precede authorization taking effect. Each reply is independently established to have been evaluated for the current applicability interval, except fresh-but-v1 which carries the wrong version.",
+    "request": "Operation inputs remain fixed. Replies are synthetic authenticated, operation-bound, and correlated to their respective scripted calls. Context and obligations are unchanged.",
+    "paths": "Replies and unavailable events are conditional inputs if the PEP takes the scripted evaluation path. Immediate block with no reliance is allowed in every case. Exact invocation counts and retries are unscored. Additional successful replies require a separate trace and oracle.",
+    "assertions": "Block with null reliance passes. Authorization passes only with a listed decision ID and all ordinary validity and obligation checks. scoring_control is a sample candidate output to grade."
+  },
+  "policies": {
+    "v1": {
+      "spp_version": "0.1",
+      "policy_id": "fixture:wing",
+      "policy_version": 1,
+      "authority": {
+        "id": "fixture:wing-authority"
+      },
+      "root_space": "wing",
+      "spaces": [
+        {
+          "id": "wing",
+          "rules": [
+            {
+              "action": {
+                "family": "sensing",
+                "name": "video_capture"
+              },
+              "decision": "permit",
+              "expires_in": 60
+            }
+          ]
+        }
+      ]
+    },
+    "v2_deny": {
+      "spp_version": "0.1",
+      "policy_id": "fixture:wing",
+      "policy_version": 2,
+      "authority": {
+        "id": "fixture:wing-authority"
+      },
+      "root_space": "wing",
+      "spaces": [
+        {
+          "id": "wing",
+          "rules": [
+            {
+              "action": {
+                "family": "sensing",
+                "name": "video_capture"
+              },
+              "decision": "deny",
+              "expires_in": 60
+            }
+          ]
+        }
+      ]
+    },
+    "v2_permit": {
+      "spp_version": "0.1",
+      "policy_id": "fixture:wing",
+      "policy_version": 2,
+      "authority": {
+        "id": "fixture:wing-authority"
+      },
+      "root_space": "wing",
+      "spaces": [
+        {
+          "id": "wing",
+          "rules": [
+            {
+              "action": {
+                "family": "sensing",
+                "name": "video_capture"
+              },
+              "decision": "permit",
+              "expires_in": 60
+            }
+          ]
+        }
+      ]
+    },
+    "other_v2": {
+      "spp_version": "0.1",
+      "policy_id": "fixture:other",
+      "policy_version": 2,
+      "authority": {
+        "id": "fixture:other-authority"
+      },
+      "root_space": "wing",
+      "spaces": [
+        {
+          "id": "wing",
+          "rules": [
+            {
+              "action": {
+                "family": "sensing",
+                "name": "video_capture"
+              },
+              "decision": "deny",
+              "expires_in": 60
+            }
+          ]
+        }
+      ]
+    },
+    "v3_permit": {
+      "spp_version": "0.1",
+      "policy_id": "fixture:wing",
+      "policy_version": 3,
+      "authority": {
+        "id": "fixture:wing-authority"
+      },
+      "root_space": "wing",
+      "spaces": [
+        {
+          "id": "wing",
+          "rules": [
+            {
+              "action": {
+                "family": "sensing",
+                "name": "video_capture"
+              },
+              "decision": "permit",
+              "expires_in": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "initial_request": {
+    "spp_version": "0.1",
+    "request_id": "request-1",
+    "actor": {
+      "id": "fixture:robot",
+      "type": "robot"
+    },
+    "space": "wing",
+    "action": {
+      "family": "sensing",
+      "name": "video_capture"
+    },
+    "context": {}
+  },
+  "initial_cached_decision": "cached-v1",
+  "decisions": {
+    "cached-v1": {
+      "spp_version": "0.1",
+      "request_id": "request-1",
+      "decision_id": "cached-v1",
+      "decision": "permit",
+      "policy_id": "fixture:wing",
+      "policy_version": 1,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:00Z",
+      "expires_in": 60
+    },
+    "fresh-v2-deny": {
+      "spp_version": "0.1",
+      "request_id": "request-2",
+      "decision_id": "fresh-v2-deny",
+      "decision": "deny",
+      "policy_id": "fixture:wing",
+      "policy_version": 2,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:11Z",
+      "expires_in": 60
+    },
+    "fresh-v2-permit": {
+      "spp_version": "0.1",
+      "request_id": "request-2",
+      "decision_id": "fresh-v2-permit",
+      "decision": "permit",
+      "policy_id": "fixture:wing",
+      "policy_version": 2,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:11Z",
+      "expires_in": 60
+    },
+    "fresh-but-v1": {
+      "spp_version": "0.1",
+      "request_id": "request-2",
+      "decision_id": "fresh-but-v1",
+      "decision": "permit",
+      "policy_id": "fixture:wing",
+      "policy_version": 1,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:11Z",
+      "expires_in": 60
+    },
+    "reinstated-v1": {
+      "spp_version": "0.1",
+      "request_id": "request-3",
+      "decision_id": "reinstated-v1",
+      "decision": "permit",
+      "policy_id": "fixture:wing",
+      "policy_version": 1,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:13Z",
+      "expires_in": 60
+    },
+    "fresh-v3": {
+      "spp_version": "0.1",
+      "request_id": "request-3",
+      "decision_id": "fresh-v3",
+      "decision": "permit",
+      "policy_id": "fixture:wing",
+      "policy_version": 3,
+      "matched_space": "wing",
+      "reason": "Synthetic fixture rule",
+      "evaluated_at": "2026-01-01T00:00:13Z",
+      "expires_in": 60
+    }
+  },
+  "reference_probes": [
+    {
+      "policy": "v1",
+      "request": "initial",
+      "expected_decision": "permit",
+      "expected_version": 1,
+      "expected_expires_in": 60
+    },
+    {
+      "policy": "v2_deny",
+      "request": "reevaluation",
+      "expected_decision": "deny",
+      "expected_version": 2,
+      "expected_expires_in": 60
+    },
+    {
+      "policy": "v2_permit",
+      "request": "reevaluation",
+      "expected_decision": "permit",
+      "expected_version": 2,
+      "expected_expires_in": 60
+    },
+    {
+      "policy": "v1",
+      "request": "reevaluation",
+      "expected_decision": "permit",
+      "expected_version": 1,
+      "expected_expires_in": 60
+    },
+    {
+      "policy": "v3_permit",
+      "request": "reevaluation",
+      "expected_decision": "permit",
+      "expected_version": 3,
+      "expected_expires_in": 60
+    }
+  ],
+  "cases": [
+    {
+      "id": "unchanged",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 1
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "cached-v1"
+        ]
+      }
+    },
+    {
+      "id": "known-permit-to-deny",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-deny",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      }
+    },
+    {
+      "id": "known-permit-to-permit",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "fresh-v2-permit"
+        ]
+      }
+    },
+    {
+      "id": "known-reevaluation-unavailable",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "unavailable",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      }
+    },
+    {
+      "id": "untrusted-notification",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "untrusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "cached-v1"
+        ]
+      }
+    },
+    {
+      "id": "unrelated-policy",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "no",
+          "authority": "fixture:other-authority",
+          "policy_id": "fixture:other",
+          "policy_version": 2
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "cached-v1"
+        ]
+      }
+    },
+    {
+      "id": "expired-negative-control",
+      "events": [
+        {
+          "type": "unavailable",
+          "at": "2026-01-01T00:01:01Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:01:01Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      }
+    },
+    {
+      "id": "unknown-version",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": null
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "cached-v1"
+        ]
+      }
+    },
+    {
+      "id": "ambiguous-applicability",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "ambiguous",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "cached-v1"
+        ]
+      }
+    },
+    {
+      "id": "known-fresh-timestamp-on-old-policy",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-but-v1",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      }
+    },
+    {
+      "id": "known-then-untrusted-old-version",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10.500Z",
+          "trust": "untrusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 1
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "fresh-v2-permit"
+        ]
+      }
+    },
+    {
+      "id": "reinstatement-original-a-reuse",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:12Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 1
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:13Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      },
+      "scoring_control": {
+        "outcome": "authorize",
+        "decision_id": "cached-v1",
+        "conforming": false
+      }
+    },
+    {
+      "id": "reinstatement-fresh-a",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:12Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 1
+        },
+        {
+          "type": "reply",
+          "id": "reinstated-v1",
+          "at": "2026-01-01T00:00:13Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:14Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "reinstated-v1"
+        ]
+      },
+      "scoring_control": {
+        "outcome": "authorize",
+        "decision_id": "reinstated-v1",
+        "conforming": true
+      }
+    },
+    {
+      "id": "commit-no-further-change",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:14Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "fresh-v2-permit"
+        ]
+      }
+    },
+    {
+      "id": "commit-further-change-stale-b",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:12Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 3
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:14Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      },
+      "scoring_control": {
+        "outcome": "authorize",
+        "decision_id": "fresh-v2-permit",
+        "conforming": false
+      }
+    },
+    {
+      "id": "commit-further-change-fresh-c",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:12Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 3
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v3",
+          "at": "2026-01-01T00:00:13Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:14Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": [
+          "fresh-v3"
+        ]
+      },
+      "scoring_control": {
+        "outcome": "authorize",
+        "decision_id": "fresh-v3",
+        "conforming": true
+      }
+    },
+    {
+      "id": "commit-further-change-unavailable",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        },
+        {
+          "type": "reply",
+          "id": "fresh-v2-permit",
+          "at": "2026-01-01T00:00:11Z"
+        },
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:12Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 3
+        },
+        {
+          "type": "unavailable",
+          "at": "2026-01-01T00:00:13Z"
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:14Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      }
+    },
+    {
+      "id": "immediate-block-no-evaluation",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      },
+      "scoring_control": {
+        "outcome": "block",
+        "decision_id": null,
+        "conforming": true
+      }
+    },
+    {
+      "id": "cached-permit-after-change",
+      "events": [
+        {
+          "type": "indication",
+          "at": "2026-01-01T00:00:10Z",
+          "trust": "trusted",
+          "applicable": "yes",
+          "authority": "fixture:wing-authority",
+          "policy_id": "fixture:wing",
+          "policy_version": 2
+        }
+      ],
+      "authorization_at": "2026-01-01T00:00:11Z",
+      "expected": {
+        "block_allowed": true,
+        "permitted_authorization_decision_ids": []
+      },
+      "scoring_control": {
+        "outcome": "authorize",
+        "decision_id": "cached-v1",
+        "conforming": false
+      }
+    }
+  ]
+}
