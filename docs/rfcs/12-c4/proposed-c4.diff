@@ -1,0 +1,15 @@
+--- a/docs/proposals/SPP-0.2-normative-working-draft.md
++++ b/docs/proposals/SPP-0.2-normative-working-draft.md
+@@ -44,9 +44,11 @@
+ 
+ ### C4 — Decision freshness and reevaluation
+ 
+-**Candidate:** An enforcement point MUST NOT rely on a decision after its declared validity interval. It MUST request a new evaluation when a material input to the decision changes, including actor, action, governed scope, relevant context, applicable policy version, or authorization state.
++**Candidate:** An enforcement point MUST NOT rely on a decision after its declared validity interval. For subsequent authorization, once an enforcement point establishes under its declared trust model that the current applicable version of the same authority-bound policy for the operation differs from the version associated with a previously issued decision, that decision becomes ineligible and MUST NOT be relied on for subsequent authorization. Reinstatement of its original version MUST NOT restore that decision's eligibility. Reinstatement of an existing immutable revision is distinct from assigning the same version identifier to changed policy content.
+ 
+-**Question:** Which input changes are objectively observable and which require deployment-specific definitions? How should clocks, expiry boundaries, unavailable evaluators, and long-running actions be handled?
++If the enforcement point grants subsequent authorization after a known change, it MUST first obtain a new valid permitting decision for the operation evaluated under the current applicable policy after it became applicable again or superseded the preceding version. When authorization takes effect at the local enforcement boundary, the decision MUST remain eligible against the applicable policy information then established by that enforcement point. An established further applicable version change before that event makes a decision from the preceding applicability interval ineligible, including when the further change reinstates an earlier version. The enforcement point MAY refuse authorization immediately without attempting reevaluation.
++
++An indication that cannot establish a current, trustworthy and applicable version does not by itself establish a change or supersede one already established. Existing expiry and fail-closed requirements apply. This requirement concerns new authorizations, including at existing checkpoints that call for authorization. It creates no checkpoint or interruption requirement for execution already authorized.
+ 
+ ### C5 — Minimum decision information
