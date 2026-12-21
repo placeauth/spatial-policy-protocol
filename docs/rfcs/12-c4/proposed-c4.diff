@@ -13,3 +13,4 @@
 +An indication that cannot establish a current, trustworthy and applicable version does not by itself establish a change or supersede one already established. Existing expiry and fail-closed requirements apply. This requirement concerns new authorizations, including at existing checkpoints that call for authorization. It creates no checkpoint or interruption requirement for execution already authorized.
  
  ### C5 — Minimum decision information
+ 
